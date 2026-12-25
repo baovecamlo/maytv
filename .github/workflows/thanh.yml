@@ -34,9 +34,24 @@ jobs:
           npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "May TV Launcher" "com.vxm.zero" --web-dir dist
           npx cap add android
-          if [ -f AndroidManifest.xml ]; then
-            sed -E 's/[[:space:]]*package="[^"]*"//g' AndroidManifest.xml > android/app/src/main/AndroidManifest.xml
-          fi
+          node -e '
+            const fs = require("fs");
+            const p = "android/app/src/main/AndroidManifest.xml";
+            let xml = fs.readFileSync(p, "utf8");
+            if (!xml.includes("android.software.leanback")) {
+              xml = xml.replace(
+                "<application",
+                "    <uses-feature android:name=\"android.software.leanback\" android:required=\"false\" />\n    <uses-feature android:name=\"android.hardware.touchscreen\" android:required=\"false\" />\n\n    <application"
+              );
+            }
+            if (!xml.includes("LEANBACK_LAUNCHER")) {
+              xml = xml.replace(
+                "android.intent.category.LAUNCHER\" />",
+                "android.intent.category.LAUNCHER\" />\n                <category android:name=\"android.intent.category.LEANBACK_LAUNCHER\" />"
+              );
+            }
+            fs.writeFileSync(p, xml);
+          '
           npx cap sync android
 
       - name: Build Debug APK
