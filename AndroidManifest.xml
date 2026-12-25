@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  android:versionCode="113"
+  android:versionName="1.0.13"
+  android:compileSdkVersion="35"
+  android:compileSdkVersionCodename="15"
+  package="com.vxm.zero"
+  platformBuildVersionCode="35"
+  platformBuildVersionName="15">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+  <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+  <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+  <uses-permission
+    android:name="android.permission.READ_EXTERNAL_STORAGE"
+    android:maxSdkVersion="32" />
+  <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+  <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+  <uses-feature android:name="android.software.leanback" android:required="false" />
+  <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+  <uses-feature android:name="android.hardware.microphone" android:required="false" />
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <permission
+    android:name="com.vxm.zero.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    android:protectionLevel="0x2" />
+  <uses-permission android:name="com.vxm.zero.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+  <application
+    android:theme="@0x7f0c002e"
+    android:label="@0x7f0b0000"
+    android:icon="@0x7f050086"
+    android:allowBackup="false"
+    android:banner="@0x7f050000"
+    android:extractNativeLibs="false"
+    android:usesCleartextTraffic="true"
+    android:appComponentFactory="androidx.core.app.CoreComponentFactory">
+    <activity
+      android:name="com.vxm.zero.MainActivity"
+      android:exported="true"
+      android:clearTaskOnLaunch="true"
+      android:stateNotNeeded="true"
+      android:excludeFromRecents="true"
+      android:launchMode="2"
+      android:screenOrientation="0"
+      android:configChanges="0x7f0"
+      android:directBootAware="true">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.HOME" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+        <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+      </intent-filter>
+    </activity>
+    <activity
+      android:theme="@0x7f0c002e"
+      android:name="com.vxm.zero.PlayerActivity"
+      android:exported="false"
+      android:launchMode="2"
+      android:screenOrientation="0"
+      android:configChanges="0x7f0" />
+    <activity
+      android:theme="@0x7f0c002f"
+      android:name="com.vxm.zero.ScheduleActivity"
+      android:exported="false"
+      android:launchMode="1"
+      android:screenOrientation="0"
+      android:configChanges="0x7f0" />
+    <activity
+      android:theme="@0x7f0c002f"
+      android:name="com.vxm.zero.InfoActivity"
+      android:exported="false"
+      android:taskAffinity="com.vxm.zero.info"
+      android:excludeFromRecents="true"
+      android:launchMode="1"
+      android:screenOrientation="0"
+      android:configChanges="0x7f0" />
+    <activity
+      android:theme="@0x7f0c002e"
+      android:label="Hình nền Zero"
+      android:name="com.vxm.zero.WallActivity"
+      android:exported="true"
+      android:excludeFromRecents="true"
+      android:screenOrientation="0">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <action android:name="android.intent.action.ATTACH_DATA" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <data android:scheme="content" />
+        <data android:scheme="file" />
+        <data android:mimeType="image/*" />
+      </intent-filter>
+    </activity>
+    <receiver android:name="com.vxm.zero.Control$AlarmReceiver" android:exported="false" />
+    <receiver android:name="com.vxm.zero.BootReceiver" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+      </intent-filter>
+    </receiver>
+    <service
+      android:label="@0x7f0b0035"
+      android:name="com.vxm.zero.MicKeyService"
+      android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService" />
+      </intent-filter>
+      <meta-data android:name="android.accessibilityservice" android:resource="@0x7f0e0000" />
+    </service>
+    <receiver
+      android:name="com.vxm.zero.SayReceiver"
+      android:permission="android.permission.DUMP"
+      android:exported="true" />
+  </application>
+</manifest>
