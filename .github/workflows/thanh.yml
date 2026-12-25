@@ -32,10 +32,10 @@ jobs:
       - name: Add Capacitor Android project
         run: |
           npm install --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "May TV Launcher" "com.maytv.launcher" --web-dir dist
+          npx cap init "May TV Launcher" "com.vxm.zero" --web-dir dist
           npx cap add android
           if [ -f AndroidManifest.xml ]; then
-            cp AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+            sed -E 's/[[:space:]]*package="[^"]*"//g' AndroidManifest.xml > android/app/src/main/AndroidManifest.xml
           fi
           npx cap sync android
 
